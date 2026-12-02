@@ -1,0 +1,120 @@
+.mini-arcade {
+  color: #204b46;
+  padding-top: 4px;
+}
+.mini-scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.mini-scoreboard > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mini-scoreboard strong {
+  min-width: 1ch;
+  font:
+    700 16px/1.2 ui-monospace,
+    monospace;
+}
+.mini-screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #173c51;
+  border: 5px solid #304e4e;
+  border-radius: 9px;
+  box-shadow: 0 3px #173734;
+}
+.mini-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.mini-screen canvas:focus-visible {
+  outline: 2px solid #9fd1b8;
+  outline-offset: -2px;
+}
+.mini-instructions {
+  padding: 11px 0 9px;
+  color: #596a5b;
+  font-size: 12px;
+}
+.mini-pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.mini-pad button,
+.mini-finish button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-weight: 700;
+}
+.mini-pad button {
+  min-height: 44px;
+  color: #353d38;
+  background: #f4d6ac;
+  border: 1px solid #c9ab83;
+  border-radius: 7px;
+  box-shadow: 0 2px #bba181;
+}
+.mini-pad button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.mini-pad button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.mini-pad button svg {
+  width: 18px;
+}
+.mini-finish {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #102b3de0;
+  color: #fff0ba;
+  text-align: center;
+}
+.mini-finish h3 {
+  margin: 3px 0;
+  font-size: 21px;
+  color: inherit;
+}
+.mini-finish p {
+  margin: 0 0 12px;
+  color: #eff4df;
+  font-size: 13px;
+}
+.mini-finish > div {
+  display: flex;
+  gap: 7px;
+}
+.mini-finish button {
+  min-height: 36px;
+  border: 1px solid #a5c8a9;
+  border-radius: 5px;
+  padding: 5px 10px;
+  background: #e5edce;
+  color: #234741;
+}
+.mini-finish button + button {
+  background: #305761;
+  color: #f6f2db;
+  border-color: #638881;
+}

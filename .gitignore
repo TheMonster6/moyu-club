@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+*.log
+dist/
+release/
+data/
+.test-data/
+.playwright-cli/
+

@@ -1,0 +1,102 @@
+{
+  "name": "moyu-slack-break",
+  "productName": "摸鱼万岁",
+  "version": "0.6.0",
+  "description": "摸鱼万岁 · 多人办公室休闲游戏",
+  "author": "Slack Break Club",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/index.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/web-worker.mjs",
+    "pack:web": "npm run build && node scripts/export-web.mjs",
+    "start": "node server/index.mjs",
+    "desktop": "electron .",
+    "test": "node --test tests/server*.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "pack:win": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "0.184.0",
+    "ws": "^8.18.3",
+    "lucide-react": "^0.577.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.184.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "playwright": "^1.58.0"
+  },
+  "build": {
+    "appId": "studio.offwork.run",
+    "productName": "摸鱼万岁",
+    "executableName": "OffWorkRun",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "public/icon.ico",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "office-service/server",
+        "filter": [
+          "*.mjs"
+        ]
+      },
+      {
+        "from": "dist",
+        "to": "office-service/dist"
+      },
+      {
+        "from": "node_modules/ws",
+        "to": "office-service/node_modules/ws"
+      },
+      {
+        "from": "node_modules/fflate",
+        "to": "office-service/node_modules/fflate"
+      },
+      {
+        "from": "shared",
+        "to": "office-service/shared",
+        "filter": [
+          "*.mjs"
+        ]
+      }
+    ],
+    "toolsets": {
+      "winCodeSign": "1.1.0"
+    },
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "OffWorkRun-Setup-${version}.${ext}"
+    }
+  }
+}

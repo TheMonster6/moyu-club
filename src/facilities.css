@@ -1,0 +1,155 @@
+.facility-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 9px 0;
+}
+.facility-links button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  padding: 7px 3px;
+  background: #f3f3e8;
+  border: 1px solid #d5ddcb;
+  font-size: 12px;
+  font-weight: 650;
+}
+.facility-links button:hover,
+.facility-card button:hover {
+  background: #dde8d5;
+}
+.facility-card {
+  padding: 16px;
+  background: #fffdf4;
+  border: 1px solid #cbd6c1;
+  border-radius: 14px;
+}
+.facility-card header,
+.mill-row,
+.facility-buttons,
+.pool-roster,
+.run-chat,
+.facility-card label,
+.facility-card p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.facility-card header,
+.mill-row {
+  justify-content: space-between;
+}
+.facility-card h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.facility-card p {
+  font-size: 12px;
+  color: #4c6457;
+  line-height: 1.65;
+  margin: 11px 0;
+}
+.facility-card small {
+  display: block;
+  font-size: 11px;
+  color: #697b6c;
+  margin: 5px 0;
+}
+.facility-card button:not(.primary) {
+  background: #edf0e3;
+  border: 1px solid #cbd3bc;
+  border-radius: 8px;
+  padding: 6px;
+}
+.facility-card .primary {
+  background: #285742;
+  color: #fffdf1;
+}
+.mill-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #e4e7d9;
+}
+.mill-row b {
+  font-size: 13px;
+}
+.mill-row select,
+.run-chat input {
+  padding: 6px;
+  border: 1px solid #c7d4bc;
+  border-radius: 7px;
+  background: #fffefa;
+  color: inherit;
+  min-width: 0;
+}
+.run-chat {
+  margin-top: 12px;
+}
+.run-chat input {
+  flex: 1;
+  font-size: 12px;
+}
+.pool-roster {
+  margin: 10px 0;
+  font-size: 12px;
+  justify-content: space-between;
+}
+.pool-roster span {
+  padding: 3px 7px;
+  background: #edf1e5;
+  border-radius: 6px;
+}
+.pool-roster .turn {
+  background: #e8c997;
+}
+.facility-card canvas {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2;
+  border: 6px solid #8c7058;
+  border-radius: 9px;
+  cursor: crosshair;
+}
+.facility-card label {
+  font-size: 12px;
+  margin: 8px 0;
+}
+.facility-card input[type='range'] {
+  width: 75%;
+  accent-color: #466e53;
+}
+.facility-buttons {
+  justify-content: space-between;
+}
+.facility-card button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.run-messages:not(:empty) {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  color: #365947;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.run-messages b {
+  margin-right: 3px;
+}
+.facility-card .primary:hover:enabled {
+  color: #fffdf1;
+  background: #34694f;
+}
+@media (max-width: 680px) {
+  .facility-card {
+    grid-column: 1/-1;
+  }
+  .facility-links button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .facility-links button svg {
+    width: 14px;
+  }
+}

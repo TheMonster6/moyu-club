@@ -1,0 +1,29 @@
+[Unit]
+Description=Moyu shared office
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=moyu
+StateDirectory=moyu
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/moyu/current
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=18474
+Environment=DATA_DIR=/var/lib/moyu
+ExecStart=/usr/bin/node /opt/moyu/current/start.mjs
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=15s
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
+
